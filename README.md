@@ -1,8 +1,12 @@
 # Umbraco Community ContentLock
 
+> **Fork, not maintained.** This repository is a fork of [Umbraco.Community.ContentLock](https://github.com/warrenbuckley/Umbraco.Community.ContentLock) by Warren Buckley, published as [`TB.Umbraco.ContentLock`](https://www.nuget.org/packages/TB.Umbraco.ContentLock). It adds Auto Lock and a set of fixes. There is **no intention of maintaining this package**: no support and no planned updates. Use the [original package](https://www.nuget.org/packages/Umbraco.Community.ContentLock) unless you need these changes.
+>
+> Install with `dotnet add package TB.Umbraco.ContentLock --version 17.2.0-autolock`. Do not install it next to `Umbraco.Community.ContentLock`: both contain the same assembly.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![NuGet version](https://img.shields.io/nuget/v/Umbraco.Community.ContentLock.svg)](https://www.nuget.org/packages/Umbraco.Community.ContentLock)
-[![Downloads](https://img.shields.io/nuget/dt/Umbraco.Community.ContentLock.svg)](https://www.nuget.org/packages/Umbraco.Community.ContentLock)
+[![NuGet version](https://img.shields.io/nuget/vpre/TB.Umbraco.ContentLock.svg)](https://www.nuget.org/packages/TB.Umbraco.ContentLock)
+[![Downloads](https://img.shields.io/nuget/dt/TB.Umbraco.ContentLock.svg)](https://www.nuget.org/packages/TB.Umbraco.ContentLock)
 ![Contributors](https://img.shields.io/github/contributors/warrenbuckley/Umbraco.Community.ContentLock)
 
 **Umbraco Community ContentLock** is an open-source package for [Umbraco CMS](https://umbraco.com/) that prevents content conflicts by enabling content editors to lock nodes while editing. This ensures that changes are made by a single user at a time, reducing the risk of overwriting each other’s work.

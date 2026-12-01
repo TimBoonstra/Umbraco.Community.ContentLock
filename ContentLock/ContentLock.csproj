@@ -6,19 +6,21 @@
         <StaticWebAssetBasePath>/</StaticWebAssetBasePath>
         <AssemblyName>Umbraco.Community.ContentLock</AssemblyName>
         <Authors>Warren Buckley &amp; Umbraco Community</Authors>
-        <PackageProjectUrl>https://github.com/warrenbuckley/Umbraco.Community.ContentLock</PackageProjectUrl>
-        <RepositoryUrl>https://github.com/warrenbuckley/Umbraco.Community.ContentLock</RepositoryUrl>
+        <PackageProjectUrl>https://github.com/TimBoonstra/Umbraco.Community.ContentLock</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/TimBoonstra/Umbraco.Community.ContentLock</RepositoryUrl>
+        <RepositoryBranch>main</RepositoryBranch>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
         <Company>Warren Buckley - Hack Make Do</Company>
         <PackageIcon>content-lock-icon.png</PackageIcon>
     </PropertyGroup>
 
     <PropertyGroup>
-        <PackageId>Umbraco.Community.ContentLock</PackageId>
+        <PackageId>TB.Umbraco.ContentLock</PackageId>
         <Product>Umbraco.Community.ContentLock</Product>
         <Title>Content Lock</Title>
-        <Description>Umbraco Community ContentLock is an open-source package for Umbraco CMS that prevents content conflicts by enabling content editors to lock nodes while editing.</Description>
+        <Description>Unmaintained fork of Umbraco.Community.ContentLock by Warren Buckley, adding Auto Lock and fixes. Umbraco Community ContentLock is an open-source package for Umbraco CMS that prevents content conflicts by enabling content editors to lock nodes while editing.</Description>
         <PackageReadmeFile>README.md</PackageReadmeFile>
-        <PackageTags>umbraco; umbraco-marketplace;</PackageTags>
+        <PackageTags>umbraco;</PackageTags>
         <IncludeSymbols>True</IncludeSymbols>
         <SymbolPackageFormat>snupkg</SymbolPackageFormat>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>

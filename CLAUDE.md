@@ -4,8 +4,8 @@
 
 **Umbraco Community ContentLock** is an open-source NuGet package for **Umbraco CMS 17** (Bellissima backoffice) that prevents content editing conflicts. Editors can lock a content node while editing; locked nodes become read-only for everyone else, and publish/save/unpublish actions are hidden for other users. Real-time lock state is pushed to all connected backoffice users via **SignalR**. An optional **Auto Lock** mode (opt-in) locks a node automatically when an editor first changes it, and releases it on save, leaving the node, disconnect, or after an inactivity timeout.
 
-- NuGet package ID: `Umbraco.Community.ContentLock`
-- Current version: `17.2.0`
+- NuGet package ID: `TB.Umbraco.ContentLock` (unmaintained fork of `Umbraco.Community.ContentLock`; published from `main` by `.github/workflows/release.yml` when a GitHub release is published, version = release tag without the leading `v`)
+- Current version: `17.2.0-autolock`
 - Target framework: `net10.0`
 - Umbraco CMS dependency: `17.0.0`
 - License: MIT

@@ -1,0 +1,71 @@
+name: Release NuGet package
+permissions:
+  contents: read
+on:
+  release:
+    types: [published]
+jobs:
+  publish:
+    name: Pack and publish TB.Umbraco.ContentLock
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+    - uses: actions/checkout@v4
+
+    - uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+
+    - uses: actions/setup-node@v4
+      with:
+        node-version: lts/*
+
+    - name: Read the version from the release tag
+      id: version
+      env:
+        TAG: ${{ github.event.release.tag_name }}
+      run: |
+        version="${TAG#v}"
+        if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+          echo "::error::Release tag '$TAG' is not v<major>.<minor>.<patch>[-suffix]"
+          exit 1
+        fi
+        echo "version=$version" >> "$GITHUB_OUTPUT"
+
+    - name: Install npm dependencies for Content Lock Client
+      run: npm ci
+      working-directory: 'ContentLock/Client'
+
+    - name: Build Content Lock Client
+      run: npm run build
+      working-directory: 'ContentLock/Client'
+
+    - name: Set the version in umbraco-package.json
+      env:
+        VERSION: ${{ steps.version.outputs.version }}
+      run: |
+        file=ContentLock/wwwroot/App_Plugins/ContentLock/umbraco-package.json
+        jq --arg v "$VERSION" '.version = $v' "$file" > "$file.tmp" && mv "$file.tmp" "$file"
+
+    - name: Run unit tests
+      run: dotnet test ContentLock.Tests/ContentLock.Tests.csproj
+
+    - name: Pack
+      run: dotnet pack ContentLock/ContentLock.csproj --configuration Release --output out -p:Version=${{ steps.version.outputs.version }}
+
+    - name: NuGet login (OIDC trusted publishing)
+      uses: NuGet/login@v1
+      id: login
+      with:
+        user: ${{ secrets.NUGET_USER }}
+
+    - name: Push to NuGet.org
+      run: dotnet nuget push "out/*.nupkg" --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json
+
+    - name: Attach the package to the release
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TAG: ${{ github.event.release.tag_name }}
+      run: gh release upload "$TAG" out/*.nupkg out/*.snupkg --clobber
